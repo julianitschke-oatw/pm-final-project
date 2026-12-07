@@ -1,21 +1,13 @@
 # Problem Hook & Value Proposition (Module 1)
 
-> **Module 1 · ★ Deliverable 1.** Repo file `01-product-thinking/problem-hook.md`, part of your submission.
-> Do the lab in the **Module 1 · Lab 2 Guide** (linked from the Module 1 deck), then click **Copy as Markdown** and paste over this file, or click **Download .md** and upload the file here. Commit it either way.
-> It becomes the **Problem, Value & Hypothesis** slide of your Module 6 final deck. (Your Module 1 · Lab 1 discovery map lands in `strategic-map.md`.)
-> If we do nothing for 12 months, the company will…
-> The user is currently forced to…
-> We must solve [business risk] by addressing [user pain]…
-> For **[who]**, we will **[value]** because **[urgent why]**.
-
 ## Responses
-- **Chosen path (StreamLine, RouteLogic or your own):** _(not filled in)_
-- **Strategic crisis: if the company does nothing for 12 months, what happens to its market position?:** _(not filled in)_
-- **Moment of misery: what is the user doing outside the product because it is not serving them?:** _(not filled in)_
-- **Problem hook: the business risk and user pain in one urgent sentence:** _(not filled in)_
-- **Value proposition: the new value of your initiative, and why it is urgent to launch now:** _(not filled in)_
+- **Chosen path, which scenario are you committing to? (StreamLine or RouteLogic, or your own):** My own: Impact Hub https://docs.google.com/document/d/1AlWdKPO0vsCGDwhDuThlExO4By_mVRqbDt_w_2_5DTM/edit?usp=sharing
+- **Strategic crisis, based on the brief, if the company does nothing for 12 months, what happens to its market position?:** If we do nothing for 12 months, O@W's evidence will fall behind our systems-change story. Funders and employer partners are asking for current, specific proof of hiring, retention and wage gains. Our figures sit in scattered reports, decks, code files, and chat threads, so answers stay slow and inconsistent. We risk losing credibility with funders who judge us on outcomes, not research alone. Every new causal, correlational or anecdotal metric we create will add to the scatter instead of building trust.
+- **Moment of misery, what is the user likely doing outside the product (Google, spreadsheets, a competitor) because your tool isn’t serving them?:** The user is currently forced to dig through old decks, past proposals, Slack threads and PDF reports for a current figure -- or they don't find an answer at all and risk not filling out a proposal or telling the right story.
+- **Problem hook, summarize the business risk and user pain into one urgent sentence.:** We must provide evidence of Opportunity@Work's impact on institutional behavior change and worker mobility to show funders and the field that we are credible and worth investing in, and that we are driving change.
+- **Value proposition, based on the proposed initiative (Spotlight or Velocity), what is the new value and why is it urgent to launch now?:** We will launch Impact Hub, a single verified view of O@W's hiring, retention and wage-gain outcomes. Each metric will be labeled by evidence type (causal, correlational or anecdotal) and show its source and last-updated date. We will launch now because funders are already asking outcome questions. Every month of delay means more answers built on unverified, scattered numbers, and our new metrics have no trusted home yet.
 
 ## Cold-read your own hook
-- **Is the business risk high enough to justify a new initiative?:** _(not filled in)_
-- **Is the moment of misery a systemic problem or an edge case?:** _(not filled in)_
-- **Does the value proposition remove the obstacle you identified?:** _(not filled in)_
+- **Is the business risk high enough to justify a new initiative, a high-stakes threat, or a minor inconvenience?:** Losing funding is high-stakes -- we'd cease to exist as a nonprofit.
+- **Is the moment of misery a systemic problem or just an edge case?:** Systemic/org wide (and also external).
+- **Does the value proposition actually remove the obstacle you identified, or is it a generic feature?:** It is not just a feature, it is a whole solution/suite.
