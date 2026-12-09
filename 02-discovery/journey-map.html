@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Impact Hub - Future-State Journey Map</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --purple:#8E4A9E; --orange:#F08A24; --ink:#1d1d1f; --muted:#5f5f66; --bg:#faf8fb; --card:#ffffff; --line:#e3dce8; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:28px; font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+  .page { max-width:1180px; margin:0 auto; }
+  .eyebrow { color:var(--orange); font-weight:700; font-size:12px; letter-spacing:.08em; text-transform:uppercase; }
+  h1 { color:var(--purple); margin:4px 0 6px; font-size:28px; line-height:1.15; }
+  .sub { color:var(--muted); font-size:14px; margin:0 0 16px; max-width:900px; }
+  .meta { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:22px; }
+  .meta div { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 14px; font-size:13px; }
+  .meta b { color:var(--purple); display:block; font-size:11px; letter-spacing:.06em; text-transform:uppercase; margin-bottom:2px; }
+  .timeline { position:relative; display:grid; grid-template-columns:repeat(4,1fr); gap:16px; padding-top:34px; }
+  .timeline::before { content:""; position:absolute; top:16px; left:3%; right:3%; height:4px; background:linear-gradient(90deg,var(--purple),var(--orange)); border-radius:2px; }
+  .stage { position:relative; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 14px 14px; }
+  .num { position:absolute; top:-34px; left:14px; width:32px; height:32px; border-radius:50%; background:var(--purple); color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; border:3px solid var(--bg); }
+  .stage:nth-child(4) .num { background:var(--orange); }
+  .stage h2 { margin:0 0 8px; font-size:17px; color:var(--purple); }
+  .lbl { font-size:10.5px; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--orange); margin:10px 0 2px; }
+  .stage p { margin:0; font-size:13px; line-height:1.4; }
+  .stage ul { margin:4px 0 0; padding-left:16px; font-size:13px; line-height:1.4; }
+  .stage li { margin-bottom:4px; }
+  .adv { margin-top:24px; background:var(--purple); color:#fff; border-radius:12px; padding:18px 20px; }
+  .adv h3 { margin:0 0 10px; font-size:15px; letter-spacing:.04em; text-transform:uppercase; }
+  .adv ol { margin:0; padding-left:20px; font-size:14px; line-height:1.5; }
+  .adv li { margin-bottom:6px; }
+  .adv b { color:#ffd9b0; }
+  @media (max-width:900px){ .timeline{grid-template-columns:1fr 1fr;} .meta{grid-template-columns:1fr;} .timeline::before{display:none;} }
+  @media print { body{padding:12px;background:#fff;} .page{max-width:none;} }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="eyebrow">Opportunity@Work &middot; Impact Hub</div>
+  <h1>Future-State Journey Map: from "a funder asks" to "the answer is trusted"</h1>
+  <p class="sub">Persona: Funder program officer. Strategy: Restore &amp; curate (rebuild brand authority through curated, verified evidence, not mass-market scale).</p>
+
+  <div class="meta">
+    <div><b>Persona goal</b>Get current, specific proof that O@W is changing employer behavior and moving STARs into better jobs.</div>
+    <div><b>Value proposition</b>A single verified view of hiring, retention and wage-gain outcomes, each labeled by evidence type, with source and last-updated date.</div>
+  </div>
+
+  <div class="timeline">
+    <div class="stage">
+      <div class="num">1</div>
+      <h2>Ask</h2>
+      <div class="lbl">User action</div>
+      <p>Opens the Impact Hub link and picks an outcome (hiring, retention, wages) or an intervention.</p>
+      <div class="lbl">Internal state</div>
+      <p>Hopeful but skeptical; wants one number, fast.</p>
+      <div class="lbl">Pain point addressed</div>
+      <p>Gets research about interventions instead of outcomes.</p>
+      <div class="lbl">Action &rarr; Benefit</div>
+      <ul>
+        <li>Selects an outcome &rarr; sees matching results immediately, no email needed.</li>
+        <li>Filters by intervention &rarr; answer matches the exact question asked.</li>
+      </ul>
+    </div>
+
+    <div class="stage">
+      <div class="num">2</div>
+      <h2>Find</h2>
+      <div class="lbl">User action</div>
+      <p>Reads the headline figure for each intervention, linked to the outcome it drives.</p>
+      <div class="lbl">Internal state</div>
+      <p>Relieved; finally sees which intervention has which impact.</p>
+      <div class="lbl">Pain point addressed</div>
+      <p>Can't tell which interventions produce which results.</p>
+      <div class="lbl">Action &rarr; Benefit</div>
+      <ul>
+        <li>Views intervention-to-impact cards &rarr; links work to results at a glance.</li>
+        <li>Sees one headline number &rarr; extra detail stays out of the way.</li>
+      </ul>
+    </div>
+
+    <div class="stage">
+      <div class="num">3</div>
+      <h2>Verify</h2>
+      <div class="lbl">User action</div>
+      <p>Checks the evidence-type label (causal, correlational, anecdotal), source and last-updated date.</p>
+      <div class="lbl">Internal state</div>
+      <p>Confident; trust is earned through transparency.</p>
+      <div class="lbl">Pain point addressed</div>
+      <p>Unsure whether a number is current or how strong the evidence is.</p>
+      <div class="lbl">Action &rarr; Benefit</div>
+      <ul>
+        <li>Reads the evidence label &rarr; knows how strongly to rely on the number.</li>
+        <li>Opens the source link &rarr; confirms the figure without asking O@W.</li>
+      </ul>
+    </div>
+
+    <div class="stage">
+      <div class="num">4</div>
+      <h2>Decide &amp; Share</h2>
+      <div class="lbl">User action</div>
+      <p>Shares or exports the verified figure, with its source, into a board memo or renewal write-up.</p>
+      <div class="lbl">Internal state</div>
+      <p>Assured; ready to renew or invest.</p>
+      <div class="lbl">Pain point addressed</div>
+      <p>Waiting on follow-ups, then retyping numbers by hand.</p>
+      <div class="lbl">Action &rarr; Benefit</div>
+      <ul>
+        <li>Exports figure with source &rarr; no retyping and no copy errors.</li>
+        <li>Decides in one sitting &rarr; renewal timelines aren't held up.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="adv">
+    <h3>3 competitive advantages over the manual workaround</h3>
+    <ol>
+      <li><b>Faster to proof:</b> the answer arrives in one session, replacing rounds of email follow-ups with O@W staff.</li>
+      <li><b>Verified and transparent:</b> every number carries an evidence type, source and date, so funders don't have to guess.</li>
+      <li><b>Connects interventions to impact:</b> funders see which work drives which outcome, not just the research behind the model.</li>
+    </ol>
+  </div>
+</div>
+</body>
+</html>
