@@ -16,8 +16,8 @@
   - Won't: custom funder-branded reports (that is I8, already cut) and editing a figure before export, which would change a number O@W has verified.
 
 ## Generate your Simplified PRD
-- **One thing your PRD makes explicit that a vague brief would have missed:** Export is never blocked, but it is never silent about what is unverified. A figure missing its source, evidence type or date can still be exported, and the export carries a footnote saying what is missing and that it should be verified before citing. A vague brief ("let funders export figures") wouldn't say what to do with an unverified figure: it would either block funders from sharing, hurting the primary metric, or let an unverified number travel with no warning.
-
+- **One thing your PRD makes explicit that a vague brief would have missed:** Export is gated on verification. A figure must have a source, an evidence-type label and a last-updated date. A vague brief ("let funders export figures") would have made export easy to ship, so faster sharing could have spread unverified numbers.
+- 
 ## Prompt-to-prototype sprint
-- **Where the prototype revealed a gap in your PRD logic (what you updated):** Building the unverified state showed that a footnote inside the copied text isn't enough, because the funder only sees it after they paste. I updated the PRD so the card warns before export (the button reads "Export with note" and states what is missing), the footnote is added to the copied text, and an optional "Request verification" action notifies the O@W data owner.
-- **Your prototype, as a link or a screenshot:** `Impact-Hub-Prototype.png` (clickable version: `Impact-Hub-Prototype.html`)
+- **Where the prototype revealed a gap in your PRD logic (what you updated):** When the prototype was built, it didn't let the user download if no source. I updated the logic to instead be "export with note" to flag what is missing.
+- **Your prototype, as a link or a screenshot:** https://github.com/julianitschke-oatw/pm-final-project/blob/290583526997a108a258d4b393b83f69947e7c28/04-roadmap/Impact-Hub-Prototype.html
