@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Impact Hub Prototype - Outcomes Dashboard with One-Click Figure Export (I5)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --navy:#1c1a4a; --card:#26235c; --card2:#2e2b6b; --line:rgba(255,255,255,.12); --txt:#fff; --mut:#b9b6e0;
+          --orange:#f0884e; --blue:#6fb0e0; --purple:#8a4a9e; --yellow:#f5b942; --red:#ff8f85; --green:#7ee0a8; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--navy); color:var(--txt); font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  .top { text-align:center; padding:22px 24px 14px; border-bottom:1px solid var(--line); }
+  .top h1 { margin:0; font-size:26px; letter-spacing:-.01em; }
+  .pill { display:inline-block; background:var(--yellow); color:#2a2400; font-weight:700; font-size:11px; padding:3px 10px; border-radius:999px; margin-left:8px; vertical-align:middle; }
+  .top .sub { color:var(--mut); font-size:13px; margin-top:6px; }
+  .bar { display:flex; justify-content:center; gap:12px; flex-wrap:wrap; padding:12px 24px; background:rgba(0,0,0,.18); font-size:12.5px; color:var(--mut); }
+  .bar b { color:#fff; font-size:15px; margin-right:4px; }
+  .cols { display:grid; grid-template-columns:repeat(3,1fr); max-width:1400px; margin:0 auto; }
+  .col { border-left:1px solid var(--line); }
+  .col:first-child { border-left:0; }
+  .chead { padding:16px 20px; }
+  .chead h2 { margin:0 0 4px; font-size:21px; letter-spacing:.01em; text-transform:uppercase; color:#1a1a1a; }
+  .chead p { margin:0; font-size:12.5px; color:#1a1a1a; line-height:1.4; font-weight:600; }
+  .c1 .chead { background:var(--orange); } .c2 .chead { background:var(--blue); } .c3 .chead { background:var(--purple); }
+  .c3 .chead h2, .c3 .chead p { color:#fff; }
+  .body { padding:14px; display:flex; flex-direction:column; gap:14px; }
+  .blk { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+  .blk.unver { border:1px dashed var(--red); }
+  .tagrow { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px; }
+  .tag { font-size:9.5px; font-weight:800; letter-spacing:.05em; text-transform:uppercase; padding:2px 8px; border-radius:999px; }
+  .tag.net { background:var(--yellow); color:#2a2400; } .tag.lm { background:#c9b3ee; color:#2b1a55; }
+  .ttl { font-size:13px; font-weight:700; line-height:1.35; margin-bottom:8px; }
+  .big { font-size:40px; font-weight:800; line-height:1; color:var(--orange); margin-bottom:4px; }
+  .c2 .big { color:var(--blue); } .c3 .big { color:#c79be0; }
+  .chip { display:inline-block; background:var(--orange); color:#2a1200; font-weight:800; font-size:12px; padding:2px 9px; border-radius:6px; margin-left:8px; vertical-align:middle; }
+  .small { font-size:12.5px; color:var(--mut); line-height:1.4; }
+  .track { height:8px; background:rgba(255,255,255,.12); border-radius:4px; margin-top:10px; overflow:hidden; }
+  .fill { height:100%; background:var(--orange); border-radius:4px; }
+  .cmp { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:6px; }
+  .cmp .it { text-align:left; }
+  .cmp .n { font-size:26px; font-weight:800; }
+  .hb { margin-top:6px; }
+  .hb .row { display:grid; grid-template-columns:92px 1fr 52px; gap:8px; align-items:center; margin-bottom:8px; font-size:12px; color:var(--mut); }
+  .hb .t { height:16px; background:rgba(255,255,255,.1); border-radius:4px; overflow:hidden; }
+  .hb .f { height:100%; border-radius:4px; }
+  .hb .v { font-weight:800; color:#fff; text-align:right; font-size:13px; }
+  .vb { display:flex; gap:18px; align-items:flex-end; height:150px; margin-top:6px; }
+  .vb .b { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; }
+  .vb .col2 { width:100%; border-radius:8px 8px 4px 4px; display:flex; align-items:flex-start; justify-content:center; padding-top:6px; font-weight:800; font-size:15px; color:#fff; }
+  .vb .lab { font-size:11px; color:var(--mut); margin-top:6px; text-align:center; }
+  .meta { margin-top:10px; padding-top:8px; border-top:1px solid var(--line); font-size:11px; color:var(--mut); line-height:1.5; }
+  .ev { display:inline-block; font-weight:800; font-size:10.5px; padding:1px 8px; border-radius:999px; margin-right:6px; }
+  .ev.causal { background:rgba(126,224,168,.2); color:var(--green); } .ev.corr { background:rgba(245,185,66,.2); color:var(--yellow); }
+  .ev.anec { background:rgba(111,176,224,.2); color:var(--blue); } .ev.missing { background:rgba(255,143,133,.2); color:var(--red); }
+  .acts { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:10px; }
+  button { font-family:inherit; font-weight:700; font-size:12.5px; border-radius:8px; padding:7px 14px; cursor:pointer; border:1px solid transparent; }
+  .exp { background:var(--orange); color:#2a1200; } .exp:hover { filter:brightness(1.08); }
+  .ghost { background:transparent; color:#fff; border-color:rgba(255,255,255,.4); }
+  .warn { flex-basis:100%; font-size:11.5px; color:var(--red); }
+  .prev { display:none; margin-top:10px; background:rgba(255,255,255,.08); border-radius:8px; padding:8px 10px; font-size:11.5px; line-height:1.5; color:#e8e6ff; }
+  .prev.show { display:block; }
+  .prev .cap { font-size:10px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--green); margin-bottom:3px; }
+  .prev .cap.w { color:var(--red); }
+  svg text { font-family:inherit; }
+  .toast { position:fixed; bottom:20px; left:50%; transform:translateX(-50%) translateY(20px); background:#fff; color:#1c1a4a; padding:10px 18px; border-radius:10px; font-size:13px; font-weight:700; opacity:0; transition:all .25s; pointer-events:none; z-index:9; }
+  .toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+  .foot { text-align:center; color:var(--mut); font-size:11.5px; padding:16px; border-top:1px solid var(--line); margin-top:6px; }
+  @media (max-width:1000px){ .cols{grid-template-columns:1fr;} .col{border-left:0;} }
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>Impact Hub: Outcomes Dashboard <span class="pill">DECEMBER 2026</span></h1>
+  <div class="sub">Viewing as: Foundation program officer &middot; Every figure shows its evidence type, source and last-updated date. Click <b>Export</b> to copy it with its citation.</div>
+</div>
+<div class="bar">
+  <span><b id="exp">0</b>exports tracked this session</span>
+  <span><b>95%+</b>guardrail: displayed figures verified</span>
+  <span>Unverified figures can still be exported, with a note flagging what is missing</span>
+</div>
+
+<div class="cols">
+  <div class="col c1"><div class="chead"><h2>Awareness to Action</h2><p>O@W raises awareness of STARs and the barriers they face, to shift perceptions and drive action.</p></div><div class="body" id="c1"></div></div>
+  <div class="col c2"><div class="chead"><h2>Behavior Shifts</h2><p>Employers who work with O@W shift their hiring behavior toward skills-first practices.</p></div><div class="body" id="c2"></div></div>
+  <div class="col c3"><div class="chead"><h2>Changed Outcomes</h2><p>When signals and hiring practices change, STARs gain access to opportunity.</p></div><div class="body" id="c3"></div></div>
+</div>
+<div class="foot">Prototype only. All figures are fake, illustrative data and not real O@W results.</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const NET='<span class="tag net">O@W network</span>', LM='<span class="tag lm">US labor market</span>';
+const bar=(label,pct,color,val)=>`<div class="row"><span>${label}</span><div class="t"><div class="f" style="width:${pct}%;background:${color}"></div></div><span class="v">${val}</span></div>`;
+
+function lineChart(){
+  const yrs=[2019,2020,2021,2022,2023,2024,2025,2026];
+  const net=[50,50,51,53,55,58,61,64], lm=[52,52,51,52,53,54,56,57];
+  const W=520,H=210,L=38,R=16,T=14,B=28,min=40,max=70;
+  const x=i=>L+i*(W-L-R)/(yrs.length-1), y=v=>T+(max-v)*(H-T-B)/(max-min);
+  const path=a=>a.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)).join(' ');
+  let g='';
+  [40,50,60,70].forEach(v=>{ g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(255,255,255,.14)"/><text x="${L-6}" y="${y(v)+4}" fill="#b9b6e0" font-size="10" text-anchor="end">${v}%</text>`; });
+  yrs.forEach((t,i)=>{ g+=`<text x="${x(i)}" y="${H-8}" fill="#b9b6e0" font-size="10" text-anchor="middle">${t}</text>`; });
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Line chart of the share of job postings open to STARs, 2019 to 2026">${g}
+   <path d="${path(lm)}" fill="none" stroke="#c9b3ee" stroke-width="2.5"/><path d="${path(net)}" fill="none" stroke="#f5b942" stroke-width="3"/>
+   <circle cx="${x(7)}" cy="${y(net[7])}" r="4" fill="#f5b942"/><circle cx="${x(7)}" cy="${y(lm[7])}" r="4" fill="#c9b3ee"/>
+   <text x="${x(7)-6}" y="${y(net[7])-9}" fill="#f5b942" font-size="15" font-weight="800" text-anchor="end">64%</text>
+   <text x="${x(7)-6}" y="${y(lm[7])+19}" fill="#c9b3ee" font-size="15" font-weight="800" text-anchor="end">57%</text></svg>`;
+}
+
+const B=[
+ // Column 1
+ {c:"c1", tags:NET, title:"Employers have committed to removing unnecessary degree requirements or adopting skills-based hiring",
+  vis:`<div class="big">41</div><div class="small">employers have made a public commitment</div>`,
+  text:"41 employers have publicly committed to removing unnecessary degree requirements or adopting skills-based hiring", type:"Anecdotal", src:"O@W employer commitments tracker", date:"Nov 20, 2026"},
+ {c:"c1", tags:"", title:"Employers consider hiring STARs for more jobs than 2 to 3 years ago",
+  vis:`<div class="big">68%<span class="chip">+12 pts</span></div><div class="small">from 2024 to 2026</div><div class="track"><div class="fill" style="width:68%"></div></div>`,
+  text:"68% of employers consider hiring STARs for more jobs than 2 to 3 years ago (+12 points from 2024 to 2026)", type:"Correlational", src:"Employer attitudes survey, 2026", date:"Oct 28, 2026"},
+ {c:"c1", tags:"", title:"Employers who report they are aware of the Tear the Paper Ceiling campaign",
+  vis:`<div class="big">44%<span class="chip">+18 pts</span></div><div class="small">from 2023 to 2026</div><div class="track"><div class="fill" style="width:44%"></div></div>`,
+  text:"44% of employers report they are aware of the Tear the Paper Ceiling campaign (+18 points from 2023 to 2026)", type:"Correlational", src:"Employer attitudes survey, 2026", date:"Oct 28, 2026"},
+ // Column 2
+ {c:"c2", tags:NET+LM, title:"More jobs have opened up to STARs within the O@W network (2026: 64% in network vs 57% in labor market overall)",
+  vis:lineChart()+`<div class="small">Share of job postings open to STARs, 2019 to 2026</div>`,
+  text:"In 2026, 64% of job postings in the O@W network were open to STARs, vs 57% in the labor market overall (2019 to 2026 trend)", type:"Correlational", src:"Job posting data, methods doc v3", date:"Nov 30, 2026"},
+ {c:"c2", tags:NET+LM, title:"Employers have changed degree requirements in at least one job description",
+  vis:`<div class="hb">${bar("Labor market",34,"#c9b3ee","34%")}${bar("O@W network",47,"#f5b942","47%")}</div>`,
+  text:"47% of employers in the O@W network changed degree requirements in at least one job description, vs 34% in the labor market overall", type:null, src:"Employer partner survey, 2026", date:"Nov 18, 2026"},
+ {c:"c2", tags:NET+LM, title:"Job postings with no degree requirement in jobs paying above the median wage (growth in 3 years)",
+  vis:`<div class="cmp"><div class="it"><div class="n" style="color:#c9b3ee">+3%</div><div class="small">Labor market</div></div><div class="it"><div class="n" style="color:#f5b942">+9%</div><div class="small">O@W network</div></div></div><div class="small" style="margin-top:8px">Q4-2022 to Q4-2025</div>`,
+  text:"Job postings with no degree requirement in above-median-wage jobs grew +9% in the O@W network over 3 years, vs +3% in the labor market (Q4-2022 to Q4-2025)", type:"Correlational", src:"Job posting data, methods doc v3", date:"Nov 30, 2026"},
+ // Column 3
+ {c:"c3", tags:NET+LM, title:"STARs have experienced better hiring outcomes in O@W employer networks than the labor market (started a new job in 2025 with upward mobility)",
+  vis:`<div class="vb"><div class="b"><div class="col2" style="height:36%;background:#8a63b8">36%</div><div class="lab">Labor market</div></div><div class="b"><div class="col2" style="height:49%;background:#f5b942;color:#2a2400">49%</div><div class="lab">O@W network</div></div></div>`,
+  text:"49% of STARs who started a new job in 2025 in the O@W network experienced upward mobility, vs 36% in the labor market", type:"Correlational", src:"Career transitions dataset, 2025", date:"Oct 14, 2026"},
+ {c:"c3", tags:NET, title:"STARs hired at partner employers (FY2026)",
+  vis:`<div class="big">1,240<span class="chip">+20% YoY</span></div><div class="small">across the O@W partner network</div>`,
+  text:"1,240 STARs were hired at partner employers in FY2026 (+20% year over year)", type:"Correlational", src:"O@W Employer Hiring Report, Q3 2026", date:"Oct 14, 2026"},
+ {c:"c3", tags:NET+LM, title:"Median annual wage gain for upwardly mobile STARs",
+  vis:`<div class="cmp"><div class="it"><div class="n" style="color:#c9b3ee">$13.9K</div><div class="small">Labor market</div></div><div class="it"><div class="n" style="color:#f5b942">$16.2K</div><div class="small">O@W network</div></div></div>`,
+  text:"The median annual wage gain for upwardly mobile STARs was $16.2K in the O@W network, vs $13.9K in the labor market overall", type:"Causal", src:"Wage Outcomes Evaluation methods doc", date:"Sep 30, 2026"},
+ {c:"c3", tags:NET+LM, title:"STAR hires still employed after 12 months",
+  vis:`<div class="hb">${bar("Labor market",71,"#c9b3ee","71%")}${bar("O@W network",78,"#f5b942","78%")}</div>`,
+  text:"78% of STAR hires in the O@W network were still employed after 12 months, vs 71% in the labor market overall", type:"Correlational", src:"Retention Study methods doc, v2", date:"Nov 2, 2026"}
+];
+
+let count=0;
+function toast(t){ const el=document.getElementById("toast"); el.textContent=t; el.classList.add("show"); setTimeout(()=>el.classList.remove("show"),2400); }
+const cls={Causal:"causal",Correlational:"corr",Anecdotal:"anec"};
+B.forEach(m=>{
+  const missing=[]; if(!m.type) missing.push("evidence type"); if(!m.src) missing.push("source"); if(!m.date) missing.push("last-updated date");
+  const ok=missing.length===0;
+  const d=document.createElement("div"); d.className="blk"+(ok?"":" unver");
+  d.innerHTML=`<div class="tagrow">${m.tags}</div><div class="ttl">${m.title}</div>${m.vis}
+   <div class="meta"><span class="ev ${m.type?cls[m.type]:"missing"}">${m.type||"Evidence type missing"}</span>Source: ${m.src} &middot; Updated ${m.date}</div>
+   <div class="acts"></div><div class="prev"></div>`;
+  const act=d.querySelector(".acts"), prev=d.querySelector(".prev");
+  const b=document.createElement("button"); b.className="exp"; b.textContent=ok?"Export":"Export with note"; act.appendChild(b);
+  if(!ok){
+    const r=document.createElement("button"); r.className="ghost"; r.textContent="Request verification";
+    r.onclick=()=>{ r.disabled=true; r.textContent="Request sent"; toast("Request sent to the O@W data owner"); };
+    act.appendChild(r);
+    const w=document.createElement("div"); w.className="warn"; w.textContent="Not yet verified: missing "+missing.join(", ")+". The export will include a note to verify before citing."; act.appendChild(w);
+  }
+  b.onclick=async()=>{
+    let t=`${m.text}. Evidence type: ${m.type||"MISSING"}. Source: ${m.src}. Last updated: ${m.date}. Via O@W Impact Hub.`;
+    if(!ok) t+=`\nNote: this figure is missing its ${missing.join(", ")} and should be verified before it is cited.`;
+    try{ await navigator.clipboard.writeText(t); }catch(e){}
+    count++; document.getElementById("exp").textContent=count;
+    prev.innerHTML=`<div class="cap ${ok?"":"w"}">${ok?"Copied with citation":"Copied with a verification note"}</div>${t.replace(/\n/g,"<br>")}`; prev.classList.add("show");
+    toast(ok?"Copied with source, evidence type and date":"Copied with a note flagging what is missing");
+  };
+  document.getElementById(m.c).appendChild(d);
+});
+</script>
+</body>
+</html>
