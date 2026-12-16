@@ -133,6 +133,6 @@ Paste your finalized table into your LLM and ask for a single-file, clickable HT
 
 - **My "Now" lane (this pilot), the 2 to 3 quick wins I'll build first:** I3 Source and Last-Updated Stamp (Value 4, Effort 1), I2 Evidence-Type Label (Value 4, Effort 2) and I5 One-Click Figure Export (Value 5, Effort 2). I3 and I2 also protect the 95% guardrail, and I5 is the action the primary metric counts. I1 and the narrow I4 follow in the same pilot.
 - **What I cut, and the "no" I'm protecting the scope from:** I cut I6, I7, I8, I9 and I10 from the pilot. The "no" is to the requests that don't move the 13% to 25% metric or that put the guardrail at risk: the Custom Funder Report Builder (Sales/Development), the Employer Partner View (Partnerships) and Automated Data Sync (Engineering), which could display figures nobody has verified.
-- **Prototype/roadmap screenshot link (paste into your deliverables):** `Impact-Hub-Roadmap.png` (clickable version: `Impact-Hub-Roadmap.html`)
+- **Prototype/roadmap screenshot link (paste into your deliverables):** https://github.com/julianitschke-oatw/pm-final-project/blob/130f50380b2714bb860a0b332c681b086e2c0dfa/04-roadmap/Impact-Hub-Roadmap.html)
 
 > **Deliverable:** your Now / Next / Later roadmap is a core artifact in your project repo. You'll reuse the top "Now" feature in Lab 2 to build a prototype.
